@@ -52,11 +52,16 @@ We created a demo project for Rails 4 that uses the latest version of this libra
 
 ### Supported Ruby Versions
 
-The following Ruby versions are covered by CI testing:
-
-* Ruby (MRI) 2.1 to 3.4
-* JRuby 9.1 to 9.4
+* 2.6
+* 2.7
+* 3.0
+* 3.1
+* 3.2
+* JRuby 9.3
+* JRuby 9.4
 * TruffleRuby (latest)
+
+For older Ruby support, please refer to older major versions of Ruby SAML.
 
 ## Adding Features, Pull Requests
 
