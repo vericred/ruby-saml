@@ -15,7 +15,7 @@ require 'stringio'
 require 'rubygems'
 require 'bundler'
 require 'minitest/autorun'
-require 'mocha/setup'
+require 'mocha/minitest'
 require 'timecop'
 Dir[File.expand_path('../helpers/**/*.rb', __FILE__)].each { |f| require f }
 
