@@ -85,10 +85,10 @@ module OneLogin
         if settings.idp_slo_service_binding == Utils::BINDINGS[:redirect] && settings.security[:logout_responses_signed] && sp_signing_key
           params['SigAlg'] = settings.security[:signature_method]
           url_string = OneLogin::RubySaml::Utils.build_query(
-            :type => 'SAMLResponse',
-            :data => base64_response,
-            :relay_state => relay_state,
-            :sig_alg => params['SigAlg']
+            type: 'SAMLResponse',
+            data: base64_response,
+            relay_state: relay_state,
+            sig_alg: params['SigAlg']
           )
           sign_algorithm = XMLSecurity::BaseDocument.new.algorithm(settings.security[:signature_method])
           signature = sp_signing_key.sign(sign_algorithm.new, url_string)
