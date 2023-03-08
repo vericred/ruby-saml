@@ -29,7 +29,7 @@ module OneLogin
         )
       $)x.freeze
 
-      UUID_PREFIX = '_'
+      UUID_PREFIX = +'_'
       @@prefix = '_'
 
       # Checks if the x509 cert provided is expired.
@@ -172,7 +172,7 @@ module OneLogin
       def self.build_query(params)
         type, data, relay_state, sig_alg = [:type, :data, :relay_state, :sig_alg].map { |k| params[k]}
 
-        url_string = "#{type}=#{CGI.escape(data)}"
+        url_string = +"#{type}=#{CGI.escape(data)}"
         url_string << "&RelayState=#{CGI.escape(relay_state)}" if relay_state
         url_string << "&SigAlg=#{CGI.escape(sig_alg)}"
       end
@@ -189,7 +189,7 @@ module OneLogin
       def self.build_query_from_raw_parts(params)
         type, raw_data, raw_relay_state, raw_sig_alg = [:type, :raw_data, :raw_relay_state, :raw_sig_alg].map { |k| params[k]}
 
-        url_string = "#{type}=#{raw_data}"
+        url_string = +"#{type}=#{raw_data}"
         url_string << "&RelayState=#{raw_relay_state}" if raw_relay_state
         url_string << "&SigAlg=#{raw_sig_alg}"
       end
@@ -251,7 +251,7 @@ module OneLogin
         error_msg = error_msg.dup
 
         unless raw_status_code.nil?
-          if raw_status_code.include? "|"
+          if raw_status_code.include?("|")
             status_codes = raw_status_code.split(' | ')
             values = status_codes.collect do |status_code|
               status_code.split(':').last
@@ -260,11 +260,11 @@ module OneLogin
           else
             printable_code = raw_status_code.split(':').last
           end
-          error_msg << ', was ' + printable_code
+          error_msg += ', was ' + printable_code
         end
 
         unless status_message.nil?
-          error_msg << ' -> ' + status_message
+          error_msg += ' -> ' + status_message
         end
 
         error_msg
