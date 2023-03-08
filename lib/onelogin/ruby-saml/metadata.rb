@@ -116,11 +116,11 @@ module OneLogin
               "FriendlyName" => attribute[:friendly_name],
               "isRequired" => attribute[:is_required] || false
             }
-            unless attribute[:attribute_value].nil?
-              Array(attribute[:attribute_value]).each do |value|
-                sp_attr_val = sp_req_attr.add_element "saml:AttributeValue"
-                sp_attr_val.text = value.to_s
-              end
+            next if attribute[:attribute_value].nil?
+
+            Array(attribute[:attribute_value]).each do |value|
+              sp_attr_val = sp_req_attr.add_element "saml:AttributeValue"
+              sp_attr_val.text = value.to_s
             end
           end
         end
