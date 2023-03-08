@@ -431,7 +431,6 @@ module OneLogin
         end
       end
 
-
       # Validates the Status of the SAML Response
       # @return [Boolean] True if the SAML Response contains a Success code, otherwise False if soft == false
       # @raise [ValidationError] if soft == false and validation fails
