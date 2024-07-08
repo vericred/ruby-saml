@@ -27,7 +27,7 @@ module OneLogin
           |
           (\d+)W                    # 8: Weeks
         )
-      $/x.freeze
+      $/x
       UUID_PREFIX = +'_'
       @@prefix = '_'
 
