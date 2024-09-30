@@ -1014,14 +1014,3 @@ end
 # Output XML with custom metadata
 MyMetadata.new.generate(settings)
 ```
-
-## Attribution
-
-Portions of the code in `RubySaml::XML` namespace is adapted from earlier work
-copyrighted by either Oracle and/or Todd W. Saxton. The original code was distributed
-under the Common Development and Distribution License (CDDL) 1.0. This code is planned to
-be written entirely in future versions.
-
-## License
-
-Ruby SAML is made available under the MIT License. Refer to [LICENSE](LICENSE).
