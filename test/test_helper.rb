@@ -504,12 +504,13 @@ end
 # Remove after https://github.com/jruby/jruby/issues/6613 is fixed
 if Minitest::Test.jruby?
   module JRubyZlibTestExtension
-    def capture_exceptions
-      super
+    @@jruby_zlib_failures = 0
 
-      if failures && failures.reject! { |e| e.error && e.error.is_a?(Zlib::BufError) } # nil if nothing rejected
-        failures << Minitest::Skip.new('Skipping Zlib::BufError in JRuby. See: https://github.com/jruby/jruby/issues/6613')
-      end
+    def run
+      super
+    rescue Zlib::BufError => e
+      raise e unless (@@jruby_zlib_failures += 1) < 10
+      skip "Skipping Zlib::BufError in JRuby, see https://github.com/jruby/jruby/issues/6613"
     end
   end
 
